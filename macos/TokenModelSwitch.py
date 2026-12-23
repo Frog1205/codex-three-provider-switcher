@@ -339,7 +339,7 @@ class TokenModelSwitchApp:
         self.root.geometry("1040x900")
         self.root.minsize(900, 820)
         self.root.configure(bg=COLORS["canvas"])
-        self.root.option_add("*Font", "SF Pro Text 11")
+        self.root.option_add("*Font", "{SF Pro Text} 11")
 
     def _label(self, parent, text="", size=11, weight="normal", color=None, bg=None, **kwargs):
         return tk.Label(parent, text=text, font=("SF Pro Text", size, weight),

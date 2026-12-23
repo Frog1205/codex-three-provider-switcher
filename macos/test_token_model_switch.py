@@ -100,5 +100,23 @@ class MacSwitchLogicTests(unittest.TestCase):
         self.assertEqual(result["status"], "Available")
 
 
+class MainWindowTests(unittest.TestCase):
+    def test_main_window_opens(self):
+        """Build the real window: a bad font string once crashed it on every Mac."""
+        try:
+            root = app.tk.Tk()
+        except app.tk.TclError as error:
+            self.skipTest(f"no display: {error}")
+        try:
+            # refresh() fills the window; refresh_all() would also query quotas online.
+            with patch.object(app.TokenModelSwitchApp, "refresh_all", app.TokenModelSwitchApp.refresh):
+                window = app.TokenModelSwitchApp(root)
+            root.update()
+            self.assertIn("Current route", window.current_provider.cget("text"))
+            self.assertEqual(set(window.cards), {"official", "honknet", "deepseek"})
+        finally:
+            root.destroy()
+
+
 if __name__ == "__main__":
     unittest.main()
