@@ -53,6 +53,8 @@ jobs:
           name: macos-package
           path: dist-macos
       - run: python3 tests/test_macos_package.py dist-macos/*.zip
+      - name: Launcher finds a usable Python or explains what to install
+        run: python3 macos/test_launcher.py -v
 
   test-macos-arm64:
     name: macOS 26 (arm64) smoke + unit + GUI import
