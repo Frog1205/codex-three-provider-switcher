@@ -30,6 +30,29 @@ jobs:
         run: |
           & ./packaging/Build-Release.ps1 -Version 1.4.2 -ArtifactSuffix V_1.4_261026.02
           & ./tests/Test-Packages.ps1 -ArtifactsDir ./dist -ArtifactSuffix V_1.4_261026.02 -Integration
+      - name: Build macOS package and check its permissions
+        run: |
+          & ./packaging/Build-MacOS-Release.ps1 -OutputDir ./dist-macos
+          python tests/test_macos_package.py (Get-ChildItem ./dist-macos/*.zip).FullName
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-package
+          path: dist-macos/*.zip
+          if-no-files-found: error
+
+  test-macos-package:
+    name: Unpack the Windows-built package on a real Mac
+    needs: test-windows
+    # File modes do not depend on the chip, and Intel runners have shorter queues.
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: macos-package
+          path: dist-macos
+      - run: python3 tests/test_macos_package.py dist-macos/*.zip
 
   test-macos-arm64:
     name: macOS 26 (arm64) smoke + unit + GUI import
