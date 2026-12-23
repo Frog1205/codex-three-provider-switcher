@@ -73,6 +73,14 @@ class LauncherTest(unittest.TestCase):
         self.assertIn("python.org/downloads/macos", (self.tmp / "opened").read_text())
         self.assertNotIn("Traceback", r.stdout + r.stderr)
 
+    def test_same_python_is_listed_once(self):
+        brew = self.tmp / "usr/local/bin/python3"
+        self.python(brew, tk=False)
+        r = subprocess.run([shutil.which("zsh"), str(self.script)], text=True, encoding="utf-8", capture_output=True,
+                           env={"PATH": f"{brew.parent}:{self.bin}:/usr/bin:/bin", "HOME": str(self.tmp), "LC_ALL": "en_US.UTF-8"})
+        self.assertEqual(r.returncode, 1)
+        self.assertEqual(r.stdout.count(str(brew)), 1)
+
     def test_old_python_and_close_button(self):
         r = self.run_it(ANSWER="关闭")
         self.assertEqual(r.returncode, 1)

@@ -2,6 +2,7 @@
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 # 依次尝试：PATH 里的 python3、python.org 安装包（新版本优先）、Homebrew
+typeset -U candidates
 candidates=("$(whence -p python3)" /Library/Frameworks/Python.framework/Versions/3.*/bin/python3(NnOn) /opt/homebrew/bin/python3 /usr/local/bin/python3)
 found=""
 for py in $candidates; do
