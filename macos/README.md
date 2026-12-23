@@ -14,6 +14,7 @@
 1. 从 GitHub 下载 macOS 版本并完整解压。
 2. 右键 `Start-Token-Model-Switch.command`，选择“打开”。
 3. 如果 macOS 阻止首次打开，请在“系统设置 → 隐私与安全性”中允许，然后再次打开。
+4. 启动脚本会自动寻找可用的 Python（python.org 或 Homebrew）。如果版本太旧或缺少 Tkinter，会弹出中文提示和下载按钮。Homebrew 用户也可以运行 `brew install python-tk`。
 
 也可以在终端运行：
 
