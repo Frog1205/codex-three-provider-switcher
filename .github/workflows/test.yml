@@ -44,7 +44,8 @@ jobs:
   test-macos-package:
     name: Unpack the Windows-built package on a real Mac
     needs: test-windows
-    runs-on: macos-26
+    # File modes do not depend on the chip, and Intel runners have shorter queues.
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
